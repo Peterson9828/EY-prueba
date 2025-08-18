@@ -6,7 +6,7 @@ describe("index.vue", () => {
   it("se monta correctamente", async () => {
     const wrapper = await mountSuspended(Component, {
       global: {
-        stubs: ["ImageComponent"], // por si no lo tienes global
+        stubs: ["ImageComponent"],
       },
     });
 

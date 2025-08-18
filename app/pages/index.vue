@@ -1,5 +1,5 @@
 <script setup>
-import { INITIAL_PAGE, TOAST_TYPE } from "~/constants";
+import { INITIAL_PAGE, TOAST_TYPE } from "@/constants";
 
 const store = useHomeStore();
 const { isLoading } = storeToRefs(store);

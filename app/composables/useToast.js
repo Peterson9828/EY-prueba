@@ -1,4 +1,4 @@
-import { EMPTY_STRING, TOAST_TYPE } from "~/constants";
+import { EMPTY_STRING, TOAST_TYPE } from "@/constants";
 
 export const useToast = () => {
   const store = useToastStore();
