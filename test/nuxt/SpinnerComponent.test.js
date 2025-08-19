@@ -1,10 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
+import { mount } from "@vue/test-utils";
 import SpinnerComponent from "@/components/SpinnerComponent.vue";
 
 describe("SpinnerComponent.vue", () => {
   it("se monta correctamente", async () => {
-    const wrapper = await mountSuspended(SpinnerComponent, {
+    const wrapper = await mount(SpinnerComponent, {
       global: {
         stubs: ["ImageComponent"],
       },

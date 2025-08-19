@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import { mount } from "@vue/test-utils";
 import ImageItem from "@/components/ImageComponent.vue";
 
@@ -10,30 +10,26 @@ vi.mock("@vueuse/core", () => ({
 }));
 
 describe("ImageItem.vue", () => {
+  let wrapper;
   const image = { id: 123 };
 
-  it("se monta y muestra el spinner inicialmente", () => {
-    const wrapper = mount(ImageItem, {
+  beforeEach(() => {
+    wrapper = mount(ImageItem, {
       props: { image },
       global: { stubs: ["SpinnerComponent"] },
     });
+  });
 
+  it("se monta y muestra el spinner inicialmente", () => {
     expect(wrapper.exists()).toBe(true);
-
     expect(wrapper.findComponent({ name: "SpinnerComponent" }).exists()).toBe(
       true
     );
-
     const img = wrapper.find("img");
     expect(img.attributes("src")).toBe("");
   });
 
   it("emite delete al hacer click en la imagen", async () => {
-    const wrapper = mount(ImageItem, {
-      props: { image },
-      global: { stubs: ["SpinnerComponent"] },
-    });
-
     const img = wrapper.find("img");
     await img.trigger("click");
 
